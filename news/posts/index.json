@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "slug": "news-page-live",
+      "title": "News page LIVE!",
+      "date": "2026-12-07",
+      "summary": "New update from app version 0.0.34 brings a news page where users can",
+      "image": "/news/images/preview.webp",
+      "image_alt": "image contains site logo plus the words news, now and live",
+      "author": "ComicsArk team",
+      "published": true
+    },
+    {
       "slug": "welcome-to-comicsark-news",
       "title": "Welcome to ComicsArk News",
       "date": "2026-12-06",
