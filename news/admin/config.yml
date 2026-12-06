@@ -3,7 +3,7 @@ backend:
   name: github
   repo: RomeoKambela/c-ArkProj
   branch: main
-  base_url: https://decap-proxy.arkworker.workers.dev/
+  base_url: https://decap-proxy.arkworker.workers.dev
 
 media_folder: "news/images"
 public_folder: "/news/images"
