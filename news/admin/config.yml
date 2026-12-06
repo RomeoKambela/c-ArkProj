@@ -1,9 +1,9 @@
 # ComicsArk news dashboard settings
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-MAIN-REPO-NAME   # change this: the same repo your main site is in
+  repo: RomeoKambela/c-ArkProj
   branch: main
-  base_url: https://YOUR-OAUTH-PROXY.workers.dev   # change this after step 5 of the walkthrough
+  base_url: https://arkworker.workers.dev
 
 media_folder: "news/images"
 public_folder: "/news/images"
