@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "slug": "welcome-to-comicsark-news",
+      "title": "Welcome to ComicsArk News",
+      "date": "2026-12-06",
+      "summary": "Where we share build progress, behind-the-scenes looks and announcements while ComicsArk takes shape.",
+      "image": "",
+      "image_alt": "",
+      "author": "ComicsArk team",
+      "published": true
+    }
+  ]
+}

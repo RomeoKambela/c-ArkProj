@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /news/admin/
 
 Sitemap: https://comicsark.com/sitemap.xml

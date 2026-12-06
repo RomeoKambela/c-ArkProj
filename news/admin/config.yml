@@ -1,0 +1,37 @@
+# ComicsArk news dashboard settings
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-MAIN-REPO-NAME   # change this: the same repo your main site is in
+  branch: main
+  base_url: https://YOUR-OAUTH-PROXY.workers.dev   # change this after step 5 of the walkthrough
+
+media_folder: "news/images"
+public_folder: "/news/images"
+
+publish_mode: simple
+site_url: https://comicsark.com/news
+display_url: https://comicsark.com/news
+locale: en
+
+collections:
+  - name: news
+    label: News posts
+    label_singular: News post
+    folder: news/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Short summary (shown in the list and on Google)", name: "summary", widget: "text", hint: "One or two sentences, about 150 characters." }
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Wide images work best (16:9). Keep under 500 KB." }
+      - { label: "Cover image description", name: "image_alt", widget: "string", required: false, hint: "Describe the picture for people who cannot see it." }
+      - { label: "Author", name: "author", widget: "string", default: "ComicsArk team" }
+      - { label: "Show on the site", name: "published", widget: "boolean", default: true }
+      - label: "Post"
+        name: "body"
+        widget: "markdown"
+        hint: "To add a YouTube video, paste its link on a line of its own."
