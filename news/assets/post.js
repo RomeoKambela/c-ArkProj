@@ -35,7 +35,7 @@ function md(src){
     para.push(t)});
   flush();return out.join("\n")}
 var slug=(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
-function fail(){$("t").textContent="Post not found";$("b").innerHTML='<p>That post does not exist. <a href="./">See all news</a>.</p>';document.title="Post not found | ComicsArk";var n=document.createElement("meta");n.name="robots";n.content="noindex";document.head.appendChild(n)}
+function fail(){$("t").textContent="Post not found";$("m").textContent="";$("c").innerHTML="";$("b").removeAttribute("aria-busy");$("b").innerHTML='<p>That post does not exist. <a href="./">See all news</a>.</p>';document.title="Post not found | ComicsArk";var n=document.createElement("meta");n.name="robots";n.content="noindex";document.head.appendChild(n)}
 if(!slug){fail()}else{
   Promise.all([fetch("posts/index.json",{cache:"no-cache"}).then(function(r){return r.json()}),fetch("posts/"+slug+".md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()})]).then(function(res){
     var meta=(res[0].posts||[]).filter(function(p){return p.slug===slug})[0]||{title:slug,date:""};
@@ -43,8 +43,8 @@ if(!slug){fail()}else{
     var d=meta.date?new Date(meta.date):null;
     $("t").textContent=meta.title;
     $("m").textContent=(d&&!isNaN(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"")+(meta.author?" | "+meta.author:"");
-    if(meta.image)$("c").innerHTML='<img class="cover" src="'+esc(meta.image)+'" alt="'+esc(meta.image_alt||meta.title)+'" width="1200" height="675">';
-    $("b").innerHTML=md(res[1]);
+    $("c").innerHTML=meta.image?'<img class="cover" src="'+esc(meta.image)+'" alt="'+esc(meta.image_alt||meta.title)+'" width="1200" height="675">':"";
+    $("b").innerHTML=md(res[1]);$("b").removeAttribute("aria-busy");
     document.title=meta.title+" | ComicsArk News";
     var desc=meta.summary||"News and updates from ComicsArk.";
     document.querySelector('meta[name=description]').content=desc;

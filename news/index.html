@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&display=swap">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("tc");if(m)m.setAttribute("content",t==="dark"?"#0c0b10":"#ffffff")})();</script>
 <link rel="stylesheet" href="assets/news.css">
+<noscript><style>.sk-row{display:none}</style></noscript>
 </head>
 <body>
 <header class="bar">
@@ -58,7 +59,8 @@
     <div class="wrap">
       <h1>News</h1>
       <p class="sub">Updates, behind-the-scenes looks and announcements from ComicsArk.</p>
-      <div class="posts" id="posts"></div>
+      <div class="posts" id="posts" aria-live="polite" aria-busy="true"><div class="post sk-row" aria-hidden="true"><div class="sk sk-thumb"></div><div class="sk-lines"><div class="sk sk-a"></div><div class="sk sk-b"></div><div class="sk sk-c"></div></div></div><div class="post sk-row" aria-hidden="true"><div class="sk sk-thumb"></div><div class="sk-lines"><div class="sk sk-a"></div><div class="sk sk-b"></div><div class="sk sk-c"></div></div></div><div class="post sk-row" aria-hidden="true"><div class="sk sk-thumb"></div><div class="sk-lines"><div class="sk sk-a"></div><div class="sk sk-b"></div><div class="sk sk-c"></div></div></div><div class="post sk-row" aria-hidden="true"><div class="sk sk-thumb"></div><div class="sk-lines"><div class="sk sk-a"></div><div class="sk sk-b"></div><div class="sk sk-c"></div></div></div></div>
+      <nav class="pager" id="pager" aria-label="News pages" hidden></nav>
       <noscript><p class="empty">Turn on JavaScript to see the latest posts, or follow us on social media.</p></noscript>
     </div>
   </main>
