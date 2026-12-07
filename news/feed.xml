@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>ComicsArk News</title><link>https://comicsark.com/news/</link><description>News and updates from ComicsArk.</description>
-<item><title>Welcome to ComicsArk News</title><link>https://comicsark.com/news/post.html?p=welcome-to-comicsark-news</link><guid>https://comicsark.com/news/post.html?p=welcome-to-comicsark-news</guid><description>Where we share build progress, behind-the-scenes looks and announcements while ComicsArk takes shape.</description><pubDate>2026-12-06</pubDate></item>
+<item><title>News page LIVE!</title><link>https://comicsark.com/news/news-page-live/</link><guid>https://comicsark.com/news/news-page-live/</guid><description>New update from app version 0.0.34 brings a news page where users can get updates on the site&#x27;s progress.</description><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate></item>
+<item><title>Welcome to ComicsArk News</title><link>https://comicsark.com/news/welcome-to-comicsark-news/</link><guid>https://comicsark.com/news/welcome-to-comicsark-news/</guid><description>Where we share build progress, behind-the-scenes looks and announcements while ComicsArk takes shape.</description><pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate></item>
 </channel></rss>
