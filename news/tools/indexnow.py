@@ -3,13 +3,19 @@ Runs in GitHub Actions right after the news list is rebuilt. It waits until your
 the change first, so the search engines never arrive before the page exists.
 Never fails the publish: any problem is just printed in the Actions log.
 Test without sending anything:  DRY_RUN=1 python news/tools/indexnow.py"""
-import json, os, subprocess, sys, time, urllib.error, urllib.request
+import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 SITE = "https://comicsark.com"
 HOST = "comicsark.com"
 KEY = "372fa63901bf455c9925d2e389be14df"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 DRY = os.environ.get("DRY_RUN") == "1"
+RESERVED = {"admin", "assets", "images", "posts", "tools", "p"}   # same list as build.py
+
+
+def post_url(slug):
+    name = "post-" + slug if slug in RESERVED else slug
+    return f"{SITE}/news/" + urllib.parse.quote(name) + "/"
 
 
 def git(*args):
@@ -71,7 +77,7 @@ def main():
     urls = [f"{SITE}/", f"{SITE}/news/"]
     if changes is None:
         # manual run: send everything once (handy for testing)
-        urls += [f"{SITE}/news/post.html?p={s}" for s in sorted(local)]
+        urls += [post_url(s) for s in sorted(local)]
     else:
         added, gone = changes
         shown = added & local
@@ -79,7 +85,7 @@ def main():
         if not shown and not removed:
             print("No post changes to report.")
             return 0
-        urls += [f"{SITE}/news/post.html?p={s}" for s in sorted(shown | removed)]
+        urls += [post_url(s) for s in sorted(shown | removed)]
         if not DRY and not wait_until_live(shown, removed):
             print("The live site did not update in time, so nothing was sent. Run this workflow again later.")
             return 0

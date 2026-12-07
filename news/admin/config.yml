@@ -24,10 +24,10 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}} ({{date}})"
     fields:
-      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Title", name: "title", widget: "string", pattern: ['^.{5,60}$', "Use 5 to 60 characters so Google and Bing show the whole title"], hint: "Up to 60 characters. This is what shows in search results." }
       - { label: "Publish date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "Short summary (shown in the list and on Google)", name: "summary", widget: "text", hint: "One or two sentences, about 150 characters." }
-      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Wide images work best (16:9). Keep under 500 KB." }
+      - { label: "Short summary (shown in the list, on Google and in social previews)", name: "summary", widget: "text", pattern: ['^[\s\S]{30,155}$', "Use 30 to 155 characters"], hint: "One or two sentences, up to 155 characters." }
+      - { label: "Cover image (also the picture shown when the post is shared)", name: "image", widget: "image", hint: "Best size: 1200 x 630 px (JPG, PNG or WebP), under 500 KB." }
       - { label: "Cover image description", name: "image_alt", widget: "string", required: false, hint: "Describe the picture for people who cannot see it." }
       - { label: "Author", name: "author", widget: "string", default: "ComicsArk team" }
       - { label: "Show on the site", name: "published", widget: "boolean", default: true }
