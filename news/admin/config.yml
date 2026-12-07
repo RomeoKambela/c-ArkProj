@@ -35,3 +35,29 @@ collections:
         name: "body"
         widget: "markdown"
         hint: "To add a YouTube video, paste its link on a line of its own."
+  - name: progress
+    label: Build progress
+    files:
+      - name: progress
+        label: Build progress, stages and checklists
+        file: news/progress.json
+        format: json
+        fields:
+          - { label: "Heading", name: "heading", widget: "string", default: "Build #1 | Progress" }
+          - { label: "Last updated", name: "updated", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+          - label: "Stages"
+            name: "stages"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Stage name", name: "title", widget: "string" }
+              - { label: "Short description", name: "description", widget: "string", required: false }
+              - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
+              - label: "Checklist (the sub-stages)"
+                name: "tasks"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Task", name: "label", widget: "string" }
+                  - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
