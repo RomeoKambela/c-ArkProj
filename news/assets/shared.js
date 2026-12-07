@@ -1,7 +1,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   var root = document.documentElement, body = document.body;
-  var side = $("side"), menu = $("menu"), tog = $("sideToggle");
+  var side = $("side"), tog = $("sideToggle");
 
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
@@ -13,32 +13,33 @@
     $("tc").setAttribute("content", next === "dark" ? "#0c0b10" : "#ffffff");
   });
 
-  /* mobile drawer */
-  function nav(open) {
-    side.classList.toggle("open", open);
-    body.classList.toggle("nav-open", open);
-    menu.setAttribute("aria-expanded", open ? "true" : "false");
-    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-  menu.addEventListener("click", function () { nav(!side.classList.contains("open")); });
-  $("scrim").addEventListener("click", function () { nav(false); });
-  side.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) nav(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") nav(false); });
-
-  /* desktop sidebar: icons only when collapsed, full when widened */
+  /* sidebar: a slim icon rail that expands. On phones it is always visible and
+     opens as a full-height panel; on larger screens it collapses and widens. */
+  var small = window.matchMedia("(max-width: 860px)");
   function label() {
-    var open = root.getAttribute("data-side") !== "min";
+    var open = small.matches ? side.classList.contains("open") : root.getAttribute("data-side") !== "min";
     tog.setAttribute("aria-expanded", open ? "true" : "false");
     tog.setAttribute("aria-label", open ? "Collapse sidebar" : "Expand sidebar");
     tog.setAttribute("title", open ? "Collapse sidebar" : "Expand sidebar");
   }
+  function nav(open) {
+    side.classList.toggle("open", open);
+    body.classList.toggle("nav-open", open);
+    label();
+  }
   label();
   tog.addEventListener("click", function () {
+    if (small.matches) { nav(!side.classList.contains("open")); return; }
     var next = root.getAttribute("data-side") === "min" ? "max" : "min";
     root.setAttribute("data-side", next);
     try { localStorage.setItem("side", next); } catch (e) {}
     label();
   });
+  $("scrim").addEventListener("click", function () { nav(false); });
+  side.addEventListener("click", function (e) { if (small.matches && e.target.closest && e.target.closest("a")) nav(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") nav(false); });
+  function onSmall() { nav(false); }
+  if (small.addEventListener) small.addEventListener("change", onSmall); else if (small.addListener) small.addListener(onSmall);
 
   /* share buttons: copy link and the phone share sheet */
   var copyBtn = document.querySelector("[data-copy]"), nativeBtn = document.querySelector("[data-native]");

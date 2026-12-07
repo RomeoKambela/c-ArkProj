@@ -1,0 +1,105 @@
+{
+  "heading": "Build #1 | Progress",
+  "updated": "2026-12-07",
+  "stages": [
+    {
+      "title": "Concept and branding",
+      "description": "Name, logo, licensing and creative direction.",
+      "status": "done",
+      "tasks": [
+        {
+          "label": "Name and logo",
+          "status": "done"
+        },
+        {
+          "label": "Creative direction",
+          "status": "done"
+        },
+        {
+          "label": "Licensing basics",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "title": "Landing page",
+      "description": "This page, live on the web.",
+      "status": "done",
+      "tasks": [
+        {
+          "label": "Design the page",
+          "status": "done"
+        },
+        {
+          "label": "Publish on comicsark.com",
+          "status": "done"
+        },
+        {
+          "label": "Search engine setup",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "title": "Platform build",
+      "description": "Reader, accounts and creator tools.",
+      "status": "doing",
+      "tasks": [
+        {
+          "label": "News section and dashboard",
+          "status": "done"
+        },
+        {
+          "label": "Comic reader",
+          "status": "doing"
+        },
+        {
+          "label": "Reader accounts",
+          "status": "todo"
+        },
+        {
+          "label": "Creator upload tools",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "title": "Closed beta",
+      "description": "Early readers and creators test it.",
+      "status": "todo",
+      "tasks": [
+        {
+          "label": "Invite early creators",
+          "status": "todo"
+        },
+        {
+          "label": "Invite early readers",
+          "status": "todo"
+        },
+        {
+          "label": "Collect feedback",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "title": "Public launch",
+      "description": "ComicsArk opens to everyone.",
+      "status": "todo",
+      "tasks": [
+        {
+          "label": "Fix beta issues",
+          "status": "todo"
+        },
+        {
+          "label": "Launch announcement",
+          "status": "todo"
+        },
+        {
+          "label": "Open to everyone",
+          "status": "todo"
+        }
+      ]
+    }
+  ]
+}
