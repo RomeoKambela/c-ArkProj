@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "our-inbox-and-dms-are-open",
+      "url": "/news/our-inbox-and-dms-are-open/",
+      "title": "Our Inbox (and DMs) Are Open",
+      "date": "2026-12-08",
+      "summary": "Building a home for comics shouldn’t happen behind closed doors. Whether you have a quick question or query here is how to reach the Comics Ark team😉.",
+      "image": "/news/images/illustration-20261208.png",
+      "image_alt": "site news banner",
+      "author": "Support@ComicsArk.com",
+      "published": true
+    },
+    {
       "slug": "news-page-live",
       "url": "/news/news-page-live/",
       "title": "News page LIVE!",
