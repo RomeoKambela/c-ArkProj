@@ -37,10 +37,8 @@ Best for quick messages, sharing art snippets, replying to progress updates, and
 
 Best for detailed creator inquiries, partnership ideas, beta interest, feedback, or anything that needs more room than a DM:
 
-* Email: [support.comicsark@gmail.com](support.comicsark@gmail.com)
+* Email: [support.comicsark@gmail.com](mailto:support.comicsark@gmail.com)
 
-  > ***NOTE:** This email is temporary while we finish setting up our official email system. Once our permanent addresses are ready, we’ll announce them across all channels.*
-
-
+  > **\*NOTE:** This email is temporary while we finish setting up our official email system. Once our permanent addresses are ready, we’ll announce them across all channels.*
 
 We read every message that comes through *no bots, no automated runarounds, just real people building a home for real stories, but we are not around 24/7 so please be patient with us✌️. Drop us a line anytime!
