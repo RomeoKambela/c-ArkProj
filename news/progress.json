@@ -72,6 +72,17 @@
       ]
     },
     {
+      "status": "todo",
+      "title": "Implementation",
+      "description": "hosting, security, Legal and other services.",
+      "tasks": [
+        {
+          "status": "doing",
+          "label": "Still Drafting!!!"
+        }
+      ]
+    },
+    {
       "title": "Closed beta",
       "description": "Early readers and creators test it.",
       "status": "todo",
