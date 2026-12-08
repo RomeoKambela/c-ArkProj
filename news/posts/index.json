@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "building-comicsark-together-live-roadmap-co-dev",
+      "url": "/news/building-comicsark-together-live-roadmap-co-dev/",
+      "title": "Building ComicsArk Together: Live Roadmap & Co-Dev",
+      "date": "2026-12-08",
+      "summary": "We’ve added a live progress section to our homepage. See what’s built, what’s coming next, and tell us what features you need to create your best work.",
+      "image": "/news/images/03.png",
+      "image_alt": "site news banner",
+      "author": "Dev@comicsark.com",
+      "published": true
+    },
+    {
       "slug": "our-inbox-and-dms-are-open",
       "url": "/news/our-inbox-and-dms-are-open/",
       "title": "Our Inbox (and DMs) Are Open",
