@@ -51,23 +51,31 @@
         },
         {
           "status": "doing",
-          "label": "All user Dashboards"
+          "label": "Planning"
         },
         {
-          "label": "Comic reader",
+          "label": "Comic, Manga, Novel: Readers",
           "status": "todo"
         },
         {
           "status": "todo",
-          "label": "Creator accounts"
+          "label": "Accounts"
         },
         {
-          "label": "Reader accounts",
-          "status": "todo"
+          "status": "todo",
+          "label": "Dashboards"
         },
         {
           "label": "Creator upload tools",
           "status": "todo"
+        },
+        {
+          "label": "Economy",
+          "status": "todo"
+        },
+        {
+          "status": "todo",
+          "label": "Moderation & Analytics"
         }
       ]
     },
