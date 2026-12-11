@@ -6,7 +6,7 @@
   function fmt(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
   function tm(p) { var t = new Date(p.date).getTime(); return isNaN(t) ? 0 : t; }
   function row(p) {
-    var img = p.image ? '<img class="thumb" src="' + esc(p.image) + '" alt="" loading="lazy" width="140" height="140">' : '<div class="noimg"></div>';
+    var img = p.image ? '<img class="thumb" src="' + esc(p.thumb || p.image) + '" alt="" loading="lazy" width="140" height="140">' : '<div class="noimg"></div>';
     var href = p.url || "post.html?p=" + encodeURIComponent(p.slug);
     return '<a class="post" href="' + esc(href) + '">' + img + '<div><h2>' + esc(p.title) + '</h2>' +
       '<div class="pmeta"><time datetime="' + esc(p.date) + '">' + fmt(p.date) + '</time><span class="by">' + esc(p.author || "ComicsArk team") + VF + '</span></div>' +
@@ -28,6 +28,7 @@
     var pages = Math.max(1, Math.ceil(all.length / PER)), cur;
     page = Math.min(Math.max(page, 1), pages);
     box.innerHTML = all.slice((page - 1) * PER, page * PER).map(row).join("");
+    var older = document.querySelector(".older"); if (older) older.remove();
     box.setAttribute("aria-busy", "false");
     if (pages > 1) { pager.innerHTML = pagerHTML(pages); pager.hidden = false; } else { pager.innerHTML = ""; pager.hidden = true; }
     if (moved) { cur = pager.querySelector('[aria-current="page"]'); if (cur) cur.focus({ preventScroll: true }); }

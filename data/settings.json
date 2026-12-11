@@ -1,0 +1,26 @@
+{
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "link_text": "",
+    "link_url": ""
+  },
+  "status_text": "Site under construction",
+  "about_title": "Independent comics, made by humans.",
+  "about_text": "ComicsArk, also written Comics Ark, is a home for comics, manga and novels drawn and written by real people. We are building it now. Follow along on our socials.",
+  "contact": {
+    "enabled": true,
+    "email": "support.comicsark@gmail.com",
+    "label": "Contact"
+  },
+  "tools": {
+    "enabled": true,
+    "paused_message": "The tools are paused for a moment. Please check back soon.",
+    "color": true,
+    "resize": true,
+    "upscale": true,
+    "paint": true,
+    "mindmap": true,
+    "convert": true
+  }
+}

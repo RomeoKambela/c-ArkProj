@@ -4,9 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ComicsArk | News dashboard</title>
+<title>ComicsArk | Dashboard</title>
 </head>
 <body>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+/* extra blocks for the post editor: Font style, Callout box, Sized picture */
+(function () {
+  if (!window.CMS || !CMS.registerEditorComponent) return;
+  var fonts = [
+    ["sans", "Default (Bricolage Grotesque)", "'Bricolage Grotesque',sans-serif"], ["serif", "Serif (Lora)", "Lora,Georgia,serif"],
+    ["display", "Elegant (Playfair Display)", "'Playfair Display',Georgia,serif"], ["rounded", "Rounded (Nunito)", "Nunito,sans-serif"],
+    ["hand", "Handwritten (Patrick Hand)", "'Patrick Hand',cursive"], ["comic", "Comic (Bangers)", "Bangers,Impact,sans-serif"],
+    ["script", "Script (Caveat)", "Caveat,cursive"], ["mono", "Typewriter (Space Mono)", "'Space Mono',monospace"]
+  ];
+  function css(k) { for (var i = 0; i < fonts.length; i++) if (fonts[i][0] === k) return fonts[i][2]; return "sans-serif"; }
+  function esc(t) { return String(t || "").replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  try {
+    CMS.registerEditorComponent({
+      id: "fontblock", label: "Font style",
+      fields: [
+        { name: "font", label: "Font", widget: "select", default: "serif", options: fonts.map(function (f) { return { label: f[1], value: f[0] }; }) },
+        { name: "text", label: "Text", widget: "text" }
+      ],
+      pattern: /^:::font ([a-z]+)\n([\s\S]*?)\n:::(?:\n|$)/,
+      fromBlock: function (m) { return { font: m[1], text: m[2] }; },
+      toBlock: function (o) { return ":::font " + (o.font || "serif") + "\n" + (o.text || "") + "\n:::"; },
+      toPreview: function (o) { return '<div style="font-family:' + css(o.font) + '">' + esc(o.text) + "</div>"; }
+    });
+    CMS.registerEditorComponent({
+      id: "calloutblock", label: "Callout box",
+      fields: [
+        { name: "kind", label: "Type", widget: "select", default: "note", options: [{ label: "Note", value: "note" }, { label: "Tip", value: "tip" }, { label: "Warning", value: "warn" }] },
+        { name: "text", label: "Text", widget: "text" }
+      ],
+      pattern: /^:::(note|tip|warn)\n([\s\S]*?)\n:::(?:\n|$)/,
+      fromBlock: function (m) { return { kind: m[1], text: m[2] }; },
+      toBlock: function (o) { return ":::" + (o.kind || "note") + "\n" + (o.text || "") + "\n:::"; },
+      toPreview: function (o) { return '<div style="border-left:4px solid #7c3aed;padding:8px 12px;background:#f3ecff">' + esc(o.text) + "</div>"; }
+    });
+    CMS.registerEditorComponent({
+      id: "figureblock", label: "Sized picture",
+      fields: [
+        { name: "image", label: "Picture", widget: "image" },
+        { name: "alt", label: "Description of the picture", widget: "string", required: false },
+        { name: "caption", label: "Caption", widget: "string", required: false },
+        { name: "size", label: "Size", widget: "select", default: "medium", options: [{ label: "Small", value: "small" }, { label: "Medium", value: "medium" }, { label: "Large", value: "large" }, { label: "Full width", value: "full" }] },
+        { name: "align", label: "Position", widget: "select", default: "center", options: [{ label: "Centre", value: "center" }, { label: "Left (text wraps)", value: "left" }, { label: "Right (text wraps)", value: "right" }] }
+      ],
+      pattern: /^:::figure (small|medium|large|full) (left|center|right)\n!\[(.*?)\]\((.*?)\)\n?([\s\S]*?)\n:::(?:\n|$)/,
+      fromBlock: function (m) { return { size: m[1], align: m[2], alt: m[3], image: m[4], caption: (m[5] || "").trim() }; },
+      toBlock: function (o) { return ":::figure " + (o.size || "medium") + " " + (o.align || "center") + "\n![" + (o.alt || "") + "](" + (o.image || "") + ")\n" + (o.caption || "") + "\n:::"; },
+      toPreview: function (o) { return '<figure><img src="' + esc(o.image) + '" style="max-width:240px"><figcaption>' + esc(o.caption) + "</figcaption></figure>"; }
+    });
+  } catch (e) { if (window.console) console.warn("Extra editor blocks not loaded", e); }
+})();
+</script>
 </body>
 </html>
