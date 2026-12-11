@@ -1,9 +1,10 @@
-name: Update news pages, sitemap and feed, then notify search engines
+name: Update news pages, plans, sitemap and feed, then notify search engines
 on:
   push:
     paths:
       - "news/posts/**.md"
       - "news/tools/**"
+      - "data/plans/**"
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,14 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml pillow
       - run: python news/tools/build.py
       - name: Save changes
         run: |
           git config user.name "comicsark-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A news sitemap.xml
-          git diff --cached --quiet || (git commit -m "Update news pages, sitemap and feed" && git pull --rebase && git push)
+          git add -A news data sitemap.xml
+          git diff --cached --quiet || (git commit -m "Update news pages, plans, sitemap and feed" && git pull --rebase && git push)
       - name: Tell Bing and other IndexNow search engines
         continue-on-error: true
         env:
