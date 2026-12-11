@@ -5,6 +5,7 @@ on:
       - "news/posts/**.md"
       - "news/tools/**"
       - "data/plans/**"
+      - "data/announcements/**"
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
         run: |
           git config user.name "comicsark-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A news data sitemap.xml
+          git add -A news data announcements sitemap.xml
           git diff --cached --quiet || (git commit -m "Update news pages, plans, sitemap and feed" && git pull --rebase && git push)
       - name: Tell Bing and other IndexNow search engines
         continue-on-error: true
