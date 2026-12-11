@@ -87,6 +87,17 @@
       ]
     },
     {
+      "status": "todo",
+      "title": "Implementation",
+      "description": "Packaging, distribution, hosting, etc. ",
+      "tasks": [
+        {
+          "status": "todo",
+          "label": "N/A"
+        }
+      ]
+    },
+    {
       "title": "Closed beta",
       "description": "Early readers and creators test it.",
       "status": "todo",
