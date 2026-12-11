@@ -7,7 +7,7 @@
       "date": "2026-12-08",
       "summary": "We’ve added a live progress section to our homepage. See what’s built, what’s coming next, and tell us what features you need to create your best work.",
       "image": "/news/images/03.png",
-      "thumb": "",
+      "thumb": "/news/images/thumbs/03-480.webp",
       "image_alt": "site news banner",
       "author": "Dev@comicsark.com",
       "published": true
@@ -19,7 +19,7 @@
       "date": "2026-12-08",
       "summary": "Building a home for comics shouldn’t happen behind closed doors. Whether you have a quick question or query here is how to reach the Comics Ark team😉.",
       "image": "/news/images/illustration-20261208.png",
-      "thumb": "",
+      "thumb": "/news/images/thumbs/illustration-20261208-480.webp",
       "image_alt": "site news banner",
       "author": "Support@ComicsArk.com",
       "published": true
@@ -31,7 +31,7 @@
       "date": "2026-12-07",
       "summary": "New update from app version 0.0.34 brings a news page where users can get updates on the site's progress.",
       "image": "/news/images/preview.webp",
-      "thumb": "",
+      "thumb": "/news/images/thumbs/preview-480.webp",
       "image_alt": "image contains site logo plus the words news, now and live",
       "author": "ComicsArk team",
       "published": true
