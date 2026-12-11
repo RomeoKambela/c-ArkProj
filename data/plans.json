@@ -2,8 +2,8 @@
   "plans": [
     {
       "slug": "build-1",
-      "title": "Build #1",
-      "description": "The first build of ComicsArk, from branding to public launch.",
+      "title": "High Level Build",
+      "description": "The first build of Comics Ark, from branding to public launch. will release at v 0.1.0",
       "order": 1.0,
       "updated": "2026-12-07",
       "stages": [
@@ -21,7 +21,7 @@
               "status": "done"
             },
             {
-              "label": "Licensing basics",
+              "label": "Licensing",
               "status": "done"
             }
           ]
@@ -42,28 +42,48 @@
             {
               "label": "Search engine setup",
               "status": "done"
+            },
+            {
+              "label": "News section and Build section",
+              "status": "done"
             }
           ]
         },
         {
           "title": "Platform build",
-          "description": "Reader, accounts and creator tools.",
+          "description": "Full Build. *Note that this an abstracted and high-level list, a lot of features are planned for though not explicitly written.",
           "status": "doing",
           "tasks": [
             {
-              "label": "News section and dashboard",
-              "status": "done"
-            },
-            {
-              "label": "Comic reader",
+              "label": "Planning (Updated regularly with new planned features)",
               "status": "doing"
             },
             {
-              "label": "Reader accounts",
+              "label": "Content readers",
+              "status": "doing"
+            },
+            {
+              "label": "Accounts",
               "status": "todo"
             },
             {
-              "label": "Creator upload tools",
+              "label": "Upload tools",
+              "status": "todo"
+            },
+            {
+              "label": "Studio",
+              "status": "todo"
+            },
+            {
+              "label": "Image Optimization ",
+              "status": "todo"
+            },
+            {
+              "label": "Search",
+              "status": "todo"
+            },
+            {
+              "label": "Frontend",
               "status": "todo"
             }
           ]
@@ -98,6 +118,18 @@
             },
             {
               "label": "Launch announcement",
+              "status": "todo"
+            },
+            {
+              "label": "Marketing",
+              "status": "todo"
+            },
+            {
+              "label": "Meet the team",
+              "status": "todo"
+            },
+            {
+              "label": "Official brand Launch and logo unveil ",
               "status": "todo"
             },
             {
