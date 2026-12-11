@@ -37,7 +37,7 @@ collections:
         required: false
         default: "sans"
         options:
-          - { label: "Default (Bricolage Grotesque)", value: "sans" }
+          - { label: "Default (Inter)", value: "sans" }
           - { label: "Serif (Lora)", value: "serif" }
           - { label: "Elegant (Playfair Display)", value: "display" }
           - { label: "Rounded (Nunito)", value: "rounded" }
@@ -51,7 +51,7 @@ collections:
         required: false
         default: "sans"
         options:
-          - { label: "Default (Bricolage Grotesque)", value: "sans" }
+          - { label: "Default (Inter)", value: "sans" }
           - { label: "Serif (Lora)", value: "serif" }
           - { label: "Elegant (Playfair Display)", value: "display" }
           - { label: "Rounded (Nunito)", value: "rounded" }
@@ -158,3 +158,21 @@ collections:
               - { label: "Show contact button", name: "enabled", widget: "boolean", default: true }
               - { label: "Email address", name: "email", widget: "string", default: "support.comicsark@gmail.com" }
               - { label: "Button label", name: "label", widget: "string", default: "Contact" }
+  - name: announcements
+    label: Announcements
+    label_singular: Announcement
+    folder: data/announcements
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string", hint: "Headline shown in the homepage carousel and announcements page." }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Short message (shown on the homepage carousel)", name: "summary", widget: "text", hint: "1-2 short sentences for the carousel card." }
+      - { label: "Image (optional, shown on the right of the carousel card)", name: "image", widget: "image", required: false }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false }
+      - { label: "Pin to top", name: "pinned", widget: "boolean", default: false }
+      - { label: "Show on the site", name: "published", widget: "boolean", default: true }
+      - { label: "Full announcement (shown when clicking Read more)", name: "body", widget: "markdown", required: false }

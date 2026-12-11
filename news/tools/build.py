@@ -26,13 +26,13 @@ RESERVED = {"admin", "assets", "images", "posts", "tools", "p"}   # folders unde
 LOGO = SITE + "/LogoV1.1.png"
 MARK = 'name="generator" content="comicsark-news"'
 YT = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})")
-EXTRA_PAGES = []          # other public pages that belong in the sitemap
+EXTRA_PAGES = ["/announcements/"]          # other public pages that belong in the sitemap
 VF = ('<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Verified" focusable="false">'
       '<title>Verified</title><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>')
 
 # key: (name, css stack, google fonts family spec or None, heading weight, heading letter-spacing)
 FONTS = {
-    "sans": ("Bricolage Grotesque", '"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif', None, 800, "-.045em"),
+    "sans": ("Inter", '"Inter",ui-sans-serif,system-ui,sans-serif', None, 800, "-.035em"),
     "serif": ("Lora", '"Lora",Georgia,"Times New Roman",serif', "Lora:ital,wght@0,400..700;1,400..700", 700, "-.01em"),
     "display": ("Playfair Display", '"Playfair Display",Georgia,serif', "Playfair+Display:wght@400..800", 700, "0"),
     "rounded": ("Nunito", '"Nunito",ui-rounded,system-ui,sans-serif', "Nunito:wght@400..800", 800, "0"),
@@ -434,6 +434,72 @@ def compile_plans():
     print("compiled %d plan(s)" % len(plans))
 
 
+
+
+def ann_card_html(a):
+    img = ('<img class="ann-img" src="%s" alt="%s" loading="lazy">' % (esc(a["image"]), esc(a["image_alt"] or a["title"]))) if a["image"] else ""
+    pin = '<span class="ann-pin">Pinned</span>' if a["pinned"] else ""
+    has_body = bool(a["body_html"].strip())
+    more_btn = '<div class="ann-actions"><button type="button" class="ann-more" aria-expanded="false">Read more</button></div>' if has_body else ""
+    full_div = '<div class="ann-full" hidden><div class="body">%s</div></div>' % a["body_html"] if has_body else ""
+    return (
+        '<article class="ann-item" id="ann-%s">'
+        '<div class="ann-top%s">'
+        '<div class="ann-main"><div class="ann-meta">%s<time datetime="%s">%s</time></div>'
+        '<h2>%s</h2>%s%s</div>'
+        '%s</div>%s</article>'
+    ) % (
+        esc(a["slug"]),
+        "" if a["image"] else " no-img",
+        pin,
+        a["date"],
+        esc(a["date_text"]),
+        esc(a["title"]),
+        ('<p class="ann-sum">%s</p>' % esc(a["summary"])) if a["summary"] else "",
+        more_btn,
+        img,
+        full_div,
+    )
+
+
+def compile_announcements():
+    """Every .md file in data/announcements becomes an entry in data/announcements.json and /announcements/."""
+    items = []
+    for f in sorted(glob.glob("data/announcements/*.md")):
+        slug = os.path.splitext(os.path.basename(f))[0]
+        if slug.startswith("."):
+            continue
+        meta, body = read_post(f)
+        if meta.get("published") is False or str(meta.get("published", "true")).lower() == "false":
+            continue
+        d = as_date(meta.get("date")) or date.today()
+        title = str(meta.get("title") or slug).strip()
+        summary = str(meta.get("summary") or "").strip()
+        image = str(meta.get("image") or "").strip()
+        image_alt = str(meta.get("image_alt") or "").strip()
+        pinned = bool(meta.get("pinned", False))
+        body_html = md_to_html(body)
+        items.append({
+            "slug": slug,
+            "title": title,
+            "date": d.isoformat(),
+            "date_text": "%d %s" % (d.day, d.strftime("%B %Y")),
+            "summary": summary,
+            "image": image,
+            "image_alt": image_alt,
+            "pinned": pinned,
+            "body_html": body_html,
+        })
+    items.sort(key=lambda x: (1 if x["pinned"] else 0, x["date"]), reverse=True)
+    os.makedirs("data", exist_ok=True)
+    out_json = [{k: a[k] for k in ("slug", "title", "date", "date_text", "summary", "image", "image_alt", "pinned")} for a in items]
+    json.dump({"announcements": out_json}, open("data/announcements.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    tpl = open(os.path.join(HERE, "announcements_template.html"), encoding="utf-8").read()
+    body = "\n".join(ann_card_html(a) for a in items) if items else '<div class="empty">No announcements yet. Check back soon for official updates.</div>'
+    os.makedirs("announcements", exist_ok=True)
+    open("announcements/index.html", "w", encoding="utf-8").write(re.sub(r"%%([A-Z_]+)%%", lambda m: body if m.group(1) == "ANNOUNCEMENTS" else m.group(0), tpl))
+    print("compiled %d announcement(s)" % len(items))
+
 def main():
     template = open(os.path.join(HERE, "post_template.html"), encoding="utf-8").read()
     posts = []
@@ -500,6 +566,7 @@ def main():
         item["published"] = True
     json.dump({"posts": listing}, open("news/posts/index.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     compile_plans()
+    compile_announcements()
 
     latest = posts[0]["date"] if posts else ""
     urls = ["<url><loc>%s/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>" % SITE,
