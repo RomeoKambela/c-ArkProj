@@ -12,15 +12,5 @@
     "enabled": true,
     "email": "support.comicsark@gmail.com",
     "label": "Contact"
-  },
-  "tools": {
-    "enabled": true,
-    "paused_message": "The tools are paused for a moment. Please check back soon.",
-    "color": true,
-    "resize": true,
-    "upscale": true,
-    "paint": true,
-    "mindmap": true,
-    "convert": true
   }
 }

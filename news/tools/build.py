@@ -26,7 +26,7 @@ RESERVED = {"admin", "assets", "images", "posts", "tools", "p"}   # folders unde
 LOGO = SITE + "/LogoV1.1.png"
 MARK = 'name="generator" content="comicsark-news"'
 YT = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})")
-EXTRA_PAGES = ["/tools/"]          # other public pages that belong in the sitemap
+EXTRA_PAGES = []          # other public pages that belong in the sitemap
 VF = ('<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Verified" focusable="false">'
       '<title>Verified</title><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>')
 

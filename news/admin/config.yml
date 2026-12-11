@@ -1,4 +1,4 @@
-# ComicsArk news dashboard settings
+# ComicsArk news & site dashboard settings
 backend:
   name: github
   repo: RomeoKambela/c-ArkProj
@@ -31,33 +31,130 @@ collections:
       - { label: "Cover image description", name: "image_alt", widget: "string", required: false, hint: "Describe the picture for people who cannot see it." }
       - { label: "Author", name: "author", widget: "string", default: "ComicsArk team" }
       - { label: "Show on the site", name: "published", widget: "boolean", default: true }
+      - label: "Body font"
+        name: "body_font"
+        widget: "select"
+        required: false
+        default: "sans"
+        options:
+          - { label: "Default (Bricolage Grotesque)", value: "sans" }
+          - { label: "Serif (Lora)", value: "serif" }
+          - { label: "Elegant (Playfair Display)", value: "display" }
+          - { label: "Rounded (Nunito)", value: "rounded" }
+          - { label: "Handwritten (Patrick Hand)", value: "hand" }
+          - { label: "Comic (Bangers)", value: "comic" }
+          - { label: "Script (Caveat)", value: "script" }
+          - { label: "Typewriter (Space Mono)", value: "mono" }
+      - label: "Heading font"
+        name: "heading_font"
+        widget: "select"
+        required: false
+        default: "sans"
+        options:
+          - { label: "Default (Bricolage Grotesque)", value: "sans" }
+          - { label: "Serif (Lora)", value: "serif" }
+          - { label: "Elegant (Playfair Display)", value: "display" }
+          - { label: "Rounded (Nunito)", value: "rounded" }
+          - { label: "Handwritten (Patrick Hand)", value: "hand" }
+          - { label: "Comic (Bangers)", value: "comic" }
+          - { label: "Script (Caveat)", value: "script" }
+          - { label: "Typewriter (Space Mono)", value: "mono" }
+      - label: "Text size"
+        name: "text_size"
+        widget: "select"
+        required: false
+        default: "normal"
+        options:
+          - { label: "Small", value: "small" }
+          - { label: "Normal", value: "normal" }
+          - { label: "Large", value: "large" }
+      - label: "Text alignment"
+        name: "align"
+        widget: "select"
+        required: false
+        default: "left"
+        options:
+          - { label: "Left", value: "left" }
+          - { label: "Justify", value: "justify" }
+      - label: "Article width"
+        name: "width"
+        widget: "select"
+        required: false
+        default: "normal"
+        options:
+          - { label: "Narrow", value: "narrow" }
+          - { label: "Normal", value: "normal" }
+          - { label: "Wide", value: "wide" }
+      - label: "Cover image size"
+        name: "cover_size"
+        widget: "select"
+        required: false
+        default: "medium"
+        options:
+          - { label: "Small", value: "small" }
+          - { label: "Medium", value: "medium" }
+          - { label: "Large", value: "large" }
+          - { label: "Hide cover image", value: "none" }
       - label: "Post"
         name: "body"
         widget: "markdown"
         hint: "To add a YouTube video, paste its link on a line of its own."
-  - name: progress
-    label: Build progress
+
+  - name: plans
+    label: Progress plans
+    label_singular: Progress plan
+    folder: data/plans
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} (order {{order}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Build #1" }
+      - { label: "Description", name: "description", widget: "string", required: false }
+      - { label: "Display order (smaller numbers show first)", name: "order", widget: "number", value_type: "float", default: 1 }
+      - { label: "Show on the site", name: "published", widget: "boolean", default: true }
+      - { label: "Last updated", name: "updated", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - label: "Stages"
+        name: "stages"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Stage name", name: "title", widget: "string" }
+          - { label: "Short description", name: "description", widget: "string", required: false }
+          - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
+          - label: "Checklist (the sub-stages)"
+            name: "tasks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Task", name: "label", widget: "string" }
+              - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
+
+  - name: settings
+    label: Site settings
     files:
-      - name: progress
-        label: Build progress, stages and checklists
-        file: news/progress.json
+      - name: settings
+        label: Global site settings
+        file: data/settings.json
         format: json
         fields:
-          - { label: "Heading", name: "heading", widget: "string", default: "Build #1 | Progress" }
-          - { label: "Last updated", name: "updated", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
-          - label: "Stages"
-            name: "stages"
-            widget: "list"
-            summary: "{{fields.title}}"
+          - label: "Announcement banner"
+            name: "announcement"
+            widget: "object"
             fields:
-              - { label: "Stage name", name: "title", widget: "string" }
-              - { label: "Short description", name: "description", widget: "string", required: false }
-              - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
-              - label: "Checklist (the sub-stages)"
-                name: "tasks"
-                widget: "list"
-                required: false
-                summary: "{{fields.label}}"
-                fields:
-                  - { label: "Task", name: "label", widget: "string" }
-                  - { label: "Status", name: "status", widget: "select", options: [{ label: "Done", value: "done" }, { label: "In progress", value: "doing" }, { label: "Still to do", value: "todo" }], default: "todo" }
+              - { label: "Show banner", name: "enabled", widget: "boolean", default: false }
+              - { label: "Banner text", name: "text", widget: "string", required: false }
+              - { label: "Link text", name: "link_text", widget: "string", required: false }
+              - { label: "Link URL", name: "link_url", widget: "string", required: false }
+          - { label: "Status pill text", name: "status_text", widget: "string", default: "Site under construction" }
+          - { label: "Closing headline", name: "about_title", widget: "string", default: "Independent comics, made by humans." }
+          - { label: "Closing body text", name: "about_text", widget: "text", required: false }
+          - label: "Contact button"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Show contact button", name: "enabled", widget: "boolean", default: true }
+              - { label: "Email address", name: "email", widget: "string", default: "support.comicsark@gmail.com" }
+              - { label: "Button label", name: "label", widget: "string", default: "Contact" }
