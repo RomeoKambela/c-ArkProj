@@ -1,3 +1,14 @@
 {
-  "announcements": []
+  "announcements": [
+    {
+      "slug": "planning-wrapped-up-full-speed-ahead-on-the-platform-build",
+      "title": "Planning Wrapped Up: Full-Speed Ahead on the Platform Build!",
+      "date": "2026-12-12",
+      "date_text": "12 December 2026",
+      "summary": "Our overall planning phase is officially complete! Active development on the core Comics Ark platform is now underway.",
+      "image": "/news/images/announment-1.webp",
+      "image_alt": "announcement message reads. Planning Wrapped Up, Full-Speed Ahead on the Platform Build!",
+      "pinned": false
+    }
+  ]
 }
