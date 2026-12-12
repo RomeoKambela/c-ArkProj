@@ -6,7 +6,7 @@ summary: Our overall planning phase is officially complete! Active development
 image: /news/images/announment-1.webp
 image_alt: announcement message reads. Planning Wrapped Up, Full-Speed Ahead on
   the Platform Build!
-pinned: false
+pinned: true
 published: true
 ---
 We’re excited to share a major milestone in the journey of building **Comics Ark** our overall planning phase is officially complete, and active development of the core platform is now underway!
