@@ -49,40 +49,12 @@
     },
     {
       "title": "Platform build",
-      "description": "Full Build. *Note that this an abstracted and high-level list, a lot of features are planned for though not explicitly written.",
+      "description": "Full Build.",
       "status": "doing",
       "tasks": [
         {
           "status": "doing",
-          "label": "Planning (Updated regularly with new planned features)"
-        },
-        {
-          "label": "Content readers",
-          "status": "doing"
-        },
-        {
-          "label": "Accounts",
-          "status": "todo"
-        },
-        {
-          "label": "Upload tools",
-          "status": "todo"
-        },
-        {
-          "status": "todo",
-          "label": "Studio"
-        },
-        {
-          "status": "todo",
-          "label": "Image Optimization "
-        },
-        {
-          "status": "todo",
-          "label": "Search"
-        },
-        {
-          "status": "todo",
-          "label": "Frontend"
+          "label": "SEE BELOW"
         }
       ]
     },
