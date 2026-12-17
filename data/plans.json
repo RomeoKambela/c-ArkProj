@@ -122,6 +122,48 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "system-build",
+      "title": "System Build",
+      "description": "Abstracted progress of the full system build",
+      "order": 2.0,
+      "updated": "2026-12-17",
+      "stages": [
+        {
+          "title": "Requirements Engineering",
+          "description": "System Planning",
+          "status": "done",
+          "tasks": [
+            {
+              "label": "Requirement Elicitation ",
+              "status": "done"
+            },
+            {
+              "label": "Analysis",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "title": "System Design",
+          "description": "architectural and detailed design documents.",
+          "status": "done",
+          "tasks": []
+        },
+        {
+          "title": "Implementation ",
+          "description": "Coding/ Development",
+          "status": "doing",
+          "tasks": []
+        },
+        {
+          "title": "Testing",
+          "description": "unit, integration, system, and user acceptance testing.",
+          "status": "doing",
+          "tasks": []
+        }
+      ]
     }
   ]
 }
