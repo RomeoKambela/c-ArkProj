@@ -55,19 +55,8 @@
           "status": "doing",
           "tasks": [
             {
-              "label": "SEE BELOW",
+              "label": "Next Tab",
               "status": "doing"
-            }
-          ]
-        },
-        {
-          "title": "Implementation",
-          "description": "Packaging, distribution, hosting, etc. ",
-          "status": "todo",
-          "tasks": [
-            {
-              "label": "N/A",
-              "status": "todo"
             }
           ]
         },
